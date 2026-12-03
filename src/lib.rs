@@ -1,6 +1,6 @@
 use anchor_lang::prelude::*;
 
-pub mod accounts;
+pub mod contexts;
 pub mod agents;
 pub mod clob;
 pub mod collateral;
@@ -22,7 +22,7 @@ pub mod settlement;
 pub mod state;
 pub mod vamm;
 
-pub use accounts::*;
+pub use contexts::*;
 pub use state::Side;
 
 use constants::*;
@@ -30,7 +30,7 @@ use errors::PerpsError;
 use events::*;
 
 // Replace with your Solana Playground program ID.
-declare_id!("");
+declare_id!("7bJANd5y46TBkahH8FbjfV511aL3ZS7k6PKNygKXnpd4");
 
 #[program]
 pub mod vector_perps {
@@ -152,7 +152,7 @@ pub mod vector_perps {
         )?;
 
         collateral::transfer_in(
-            ctx.accounts.token_program.key(),
+            ctx.accounts.token_program.to_account_info(),
             ctx.accounts.user_token_account
                 .to_account_info(),
             ctx.accounts.vault.to_account_info(),
@@ -204,7 +204,7 @@ pub mod vector_perps {
 
         collateral::transfer_out(
             &ctx.accounts.market,
-            ctx.accounts.token_program.key(),
+            ctx.accounts.token_program.to_account_info(),
             ctx.accounts.vault.to_account_info(),
             ctx.accounts.user_token_account
                 .to_account_info(),
@@ -240,7 +240,7 @@ pub mod vector_perps {
         fund_amm: bool,
     ) -> Result<()> {
         collateral::transfer_in(
-            ctx.accounts.token_program.key(),
+            ctx.accounts.token_program.to_account_info(),
             ctx.accounts.source.to_account_info(),
             ctx.accounts.vault.to_account_info(),
             ctx.accounts.mint.to_account_info(),
