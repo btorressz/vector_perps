@@ -30,7 +30,7 @@ use errors::PerpsError;
 use events::*;
 
 // Replace with your Solana Playground program ID.
-declare_id!("7bJANd5y46TBkahH8FbjfV511aL3ZS7k6PKNygKXnpd4");
+declare_id!("");
 
 #[program]
 pub mod vector_perps {
