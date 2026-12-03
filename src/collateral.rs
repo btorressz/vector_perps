@@ -12,7 +12,7 @@ use crate::security;
 use crate::state::{Market, Trader};
 
 pub fn transfer_in<'info>(
-    token_program: Pubkey,
+    token_program: AccountInfo<'info>,
     source: AccountInfo<'info>,
     vault: AccountInfo<'info>,
     mint: AccountInfo<'info>,
@@ -49,7 +49,7 @@ pub fn transfer_in<'info>(
 
 pub fn transfer_out<'info>(
     market: &Market,
-    token_program: Pubkey,
+    token_program: AccountInfo<'info>,
     vault: AccountInfo<'info>,
     destination: AccountInfo<'info>,
     mint: AccountInfo<'info>,
