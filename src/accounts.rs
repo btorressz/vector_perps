@@ -300,10 +300,11 @@ pub struct TradeBook<'info> {
     pub maker: Box<Account<'info, Trader>>,
 
     #[account(has_one = market)]
-    pub oracle: Account<'info, Oracle>, */
+    pub oracle: Account<'info, Oracle>, 
+    } */
 
 
 
 
 
-}
+
