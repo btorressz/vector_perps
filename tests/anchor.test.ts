@@ -204,7 +204,7 @@ describe("VectorPerps devnet integration", function () {
     eq(initial.virtualBase, 100000, "Initial virtual base");
     eq(initial.virtualQuote, PRICE.mul(n(100000)), "Initial virtual quote");
 
-    stage("2. Collateral and backstop funding");
+    stage("2. Collateral and reserve funding");
     await rejects("zero deposit", "InvalidQuantity", () => rpc("depositCollateral", [zero], aColl));
     await rpc("depositCollateral", [units(5000)], aColl);
     await rpc("depositCollateral", [units(5000)], bColl, [makerKp]);
@@ -347,7 +347,7 @@ describe("VectorPerps devnet integration", function () {
     eq(liqMarket.badDebt, 0, "Insurance-covered liquidation");
     await reconcile("insurance-covered liquidation");
     // The AMM is flat after taking back its original opposing exposure.
-    eq(liqMarket.ammPosition, 0, "Backstop net exposure");
+    eq(liqMarket.ammPosition, 0, "Reserve net exposure");
 
     stage("7. Flat market withdrawal and recentering");
     const preWithdraw = await balance(vault);
@@ -372,6 +372,6 @@ describe("VectorPerps devnet integration", function () {
     await reconcile("final state");
     console.log("PASS: VectorPerps integration scenario");
     console.log("Market PDA: " + market.toBase58());
-    console.log("Mock backstop collateral remains in the vault; no real assets were used.");
+    console.log("Mock reserve collateral remains in the vault; no real assets were used.");
   });
 });
