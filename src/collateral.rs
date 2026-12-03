@@ -39,7 +39,7 @@ pub fn transfer_in<'info>(
 
     token::transfer_checked(
         CpiContext::new(
-            token_program,
+            token_program.key(),
             accounts,
         ),
         amount,
@@ -90,7 +90,7 @@ pub fn transfer_out<'info>(
 
     token::transfer_checked(
         CpiContext::new(
-            token_program,
+            token_program.key(),
             accounts,
         ).with_signer(signer_seeds),
         amount,
