@@ -1,3 +1,4 @@
+
 # VectorPerps
 
 ### Hybrid Virtual AMM + Central Limit Order Book Perpetual Futures Protocol on Solana
@@ -360,3 +361,300 @@ VectorPerps exposes 19 Anchor program instructions.
 | `revoke_agent` | Revoke delegated trading permissions |
 
 ---
+
+## 6. Current Protocol Parameters
+
+The following values are defined in `src/constants.rs`.
+
+| Parameter | Value |
+|---|---|
+| Initial margin | 20% |
+| Maintenance margin | 10% |
+| Taker fee | 0.10% |
+| Liquidation fee ceiling | 1% |
+| Funding update interval | 60 seconds |
+| Maximum funding-rate magnitude | 0.10% per update |
+| Maximum trade size | 1,000 lots |
+| Maximum position size | 10,000 lots |
+| Maximum aggregate long/short exposure | 100,000 lots per side |
+| Maximum resting CLOB orders | 32 |
+| Oracle maximum age | 120 seconds |
+| Oracle confidence maximum | 1% |
+| Maximum oracle update change | 20% |
+| Maximum execution deviation | 20% |
+| Maximum limit-order lifetime | 1 hour |
+| Maximum agent authorization lifetime | 24 hours |
+| Collateral decimals | 6 |
+
+These are prototype parameters, not production risk recommendations.
+
+---
+
+## 7. Development in Solana Playground
+
+The project is being developed using:
+
+- https://playground.solana.com/
+- https://beta.solpg.io/
+
+### Development Workflow
+
+1. Open a Rust/Anchor project in Solana Playground.
+2. Add the active Rust modules from `src/`.
+3. Ensure the Playground-generated program ID is consistent with the compiled program.
+4. Build the Rust program.
+5. Deploy to a supported development cluster.
+6. Run the TypeScript client.
+7. Run the integration test suite.
+
+Playground can replace the placeholder `declare_id!("")` in `lib.rs` with the active project program ID during its build process.
+
+The current source has been compiled successfully using the legacy Playground environment.
+
+### Known Deployment Issue
+
+As of December 2026, devnet deployment attempts have failed with:
+
+```text
+Detected sbpf_version required by the executable
+which are not enabled
+```
+
+The accompanying loader error is:
+
+```text
+Program BPFLoaderUpgradeab1e11111111111111111111111
+failed: invalid account data for instruction
+```
+
+This occurs before VectorPerps instruction execution.
+
+The observed issue concerns the compiled executable's compatibility with the target cluster's enabled sBPF versions. The exact executable version has not yet been independently verified.
+
+A successful Rust build does not establish successful deployment or correct protocol behavior.
+
+Before running on-chain tests, use a build toolchain and executable format compatible with the target Solana cluster.
+
+---
+
+## 8. TypeScript Client
+
+File: `client/client.ts`
+
+The Playground client includes:
+
+- Wallet and network inspection.
+- Program deployment checks.
+- Market PDA derivation.
+- Mock SPL Token mint and account creation.
+- Trader initialization.
+- AMM and insurance funding.
+- Collateral deposits.
+- Oracle updates.
+- vAMM trade simulation.
+- Example round-trip trading.
+- Collateral withdrawal.
+- Market and trader account inspection.
+- Accounting reconciliation checks.
+
+### Read-Only Mode
+
+The client defaults to read-only operation:
+
+```typescript
+const RUN_DEMO = false;
+```
+
+### Development Demo
+
+To enable a fresh mock-market demonstration:
+
+```typescript
+const RUN_DEMO = true;
+```
+
+The demonstration requires a successfully deployed VectorPerps program on devnet.
+
+The client can also inspect a previously created market using:
+
+```typescript
+const EXISTING_MARKET = "";
+```
+
+Enter the appropriate market PDA as the string value.
+
+The client is designed for mock collateral and development wallets only.
+
+---
+
+## 9. Integration Testing
+
+File: `tests/anchor.test.ts`
+
+The repository includes a TypeScript integration test suite intended to exercise:
+
+- Market and trader initialization.
+- Mock collateral creation.
+- Deposits and withdrawal restrictions.
+- vAMM trade execution.
+- Constant-product invariant checks.
+- Funding updates and settlement.
+- CLOB order placement and matching.
+- Partial order fills and cancellations.
+- Hybrid routing restrictions.
+- Delegated agent authorization.
+- Reduce-only behavior.
+- Market pause controls.
+- Liquidation and insurance absorption.
+- Account and clearing reconciliation.
+
+### Verification Status
+
+| Activity | Status |
+|---|---|
+| Rust source implementation | Implemented |
+| Rust compilation in Playground | Successful in reported builds |
+| Program deployment to devnet | Blocked |
+| TypeScript test runner startup | Confirmed |
+| End-to-end integration acceptance | Not completed |
+| Independent protocol security audit | Not completed |
+| Production deployment | Not performed |
+
+The test suite must not be treated as passing until the program has been deployed and all assertions have executed successfully.
+
+---
+
+## 10. Current Limitations
+
+VectorPerps is a research-stage protocol with deliberate implementation constraints.
+
+Current limitations include:
+
+- Mock oracle rather than production market data.
+- Fixed prototype margin and risk parameters.
+- Single-slice hybrid routing.
+- Limited on-chain CLOB capacity.
+- One resting order per trader.
+- Isolated trader margin model.
+- Conservative collateral withdrawal restrictions.
+- No cross-margin or portfolio margin.
+- No multi-market matching engine.
+- No advanced liquidation auction.
+- No automated deleveraging.
+- No production oracle integration.
+- No persistent per-trade receipt account system.
+- No complete autonomous trading agent runtime.
+- No security audit or verified production solvency guarantees.
+
+The presence of checked arithmetic, margin checks, and accounting invariants does not by itself establish financial safety.
+
+---
+
+## 11. Development Roadmap
+
+### Phase 1 — Accounting, Security, and Integration Acceptance
+
+**Current priority**
+
+- Strengthen funding and clearing invariants.
+- Implement additional market-wide solvency checks.
+- Improve resting-order margin reservations.
+- Harden insurance and bad-debt accounting.
+- Strengthen liquidation safety.
+- Expand authorization and account validation.
+- Establish compatible devnet deployment.
+- Complete client and integration test execution.
+- Add adversarial and multi-trader test coverage.
+
+### Phase 2 — Advanced Hybrid Liquidity
+
+**Planned**
+
+- Adaptive virtual AMM parameters.
+- More scalable order-book data structures.
+- Multi-slice hybrid routing.
+- Improved maker and taker liquidity handling.
+- Execution-quality analytics.
+- Market-depth and slippage analysis.
+
+### Phase 3 — Institutional Risk Infrastructure
+
+**Planned**
+
+- Cross-margin research.
+- Portfolio exposure management.
+- Advanced liquidation mechanisms.
+- Automated deleveraging research.
+- Persistent execution receipts.
+- Stress testing and scenario analysis.
+- Enhanced market-wide risk controls.
+
+### Phase 4 — Trading Agent Infrastructure
+
+**Planned**
+
+- Deterministic execution agents.
+- Heuristic routing and risk agents.
+- Off-chain predictive signal integration.
+- Delegated execution policies.
+- Agent activity and risk monitoring.
+- Agent governance and authorization enhancements.
+
+All future phases depend on successful protocol validation and security review.
+
+---
+
+## 12. Design Principles
+
+VectorPerps development follows several core principles.
+
+**Deterministic execution**
+
+Core financial calculations and trade validation are implemented using explicit arithmetic and defined protocol rules.
+
+**Explicit counterparty accounting**
+
+The protocol records AMM exposure separately from individual trader positions.
+
+**Controlled liquidity routing**
+
+The execution layer evaluates available venues and prevents certain price-priority violations.
+
+**Isolated risk management**
+
+Traders maintain individual collateral and exposure state.
+
+**Permissioned automation**
+
+Delegated trading keys operate under owner-defined limits.
+
+**Transparent development**
+
+The codebase separates implemented components from future features and unverified assumptions.
+
+---
+
+## 13. Security Disclaimer
+
+VectorPerps is experimental software intended for protocol research, educational use, and development testing.
+
+It has not completed a comprehensive independent security audit, formal verification, or production-readiness assessment.
+
+The protocol may contain software defects, accounting errors, economic vulnerabilities, or other issues resulting in loss of funds.
+
+**Do not deploy with real collateral or use in a production trading environment without extensive independent review, testing, and security hardening.**
+
+---
+
+## 14. Repository
+
+**VectorPerps — Hybrid Liquidity Protocol on Solana**
+
+GitHub: https://github.com/btorressz/vector_perps
+
+Developed as a Rust/Anchor research project exploring perpetual futures infrastructure, hybrid liquidity, deterministic risk management, and permissioned trading execution on Solana.
+
+---
+
+**Status: Active development — prototype implementation and integration hardening.**
+
